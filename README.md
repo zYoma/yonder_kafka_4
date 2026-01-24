@@ -119,20 +119,22 @@
   "name": "pg-connector",
   "config": {
     "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
-    "tasks.max": "1",
     "database.hostname": "postgres",
     "database.port": "5432",
     "database.user": "postgres",
     "database.password": "postgres",
     "database.dbname": "customers",
-    "table.include.list": "customers.users,customers.orders",
-    "database.server.name": "postgres-server",
+    "database.server.name": "customers",
+    "table.include.list": "public.users,public.orders",
     "transforms": "unwrap",
     "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
-    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
-    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
-    "key.converter.schemas.enable": "false",
-    "value.converter.schemas.enable": "false"
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+    "topic.prefix": "customers",
+    "topic.creation.enable": "true",
+    "topic.creation.default.replication.factor": "-1",
+    "topic.creation.default.partitions": "-1",
+    "skipped.operations": "none"
   }
 }
 ```
